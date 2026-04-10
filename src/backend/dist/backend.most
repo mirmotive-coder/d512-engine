@@ -1,0 +1,34 @@
+// Version: 1.0.0
+type CachedResponse__849283968 = {body : Text; fetchedAt : Int; stale : Bool};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type EndpointHealth__992599139 =
+  {
+    var failureCount : Nat;
+    var lastErrorMessage : ?Text;
+    var lastFailureAt : ?Int;
+    var lastSuccessAt : ?Int;
+    var successCount : Nat
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+actor {
+  stable exchangeInfoCacheHolder : {var value : ?CachedResponse__849283968};
+  stable health :
+    {
+      var root : Node__46230540<Text, EndpointHealth__992599139>;
+      var size : Nat__490723111
+    };
+  stable klinesCache :
+    {
+      var root : Node__46230540<Text, CachedResponse__849283968>;
+      var size : Nat__490723111
+    };
+  stable rateLimit : {var usedWeight : Nat; var windowStartAt : Int};
+  stable ticker24hrCacheHolder : {var value : ?CachedResponse__849283968}
+};

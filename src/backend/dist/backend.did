@@ -1,0 +1,29 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+service : {
+  get24hrTicker: () -> (text);
+  getExchangeInfo: () -> (text);
+  getHealthStatus: () -> (text);
+  getKlines: (symbol: text, interval: text, limit: nat) -> (text);
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+}

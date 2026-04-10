@@ -1,0 +1,21 @@
+{
+  "overview": "D512 is a browser-only Binance Futures release engine that scans the full USDT perpetual universe, selects top candidates through a strict canonical pipeline, and delivers real-time Entry, Hold, and Exit decision coefficients — all computed live from Binance REST data with no backend or simulation.",
+  "features": [
+    "Full Binance USDT perpetual universe scanning with canonical release pipeline",
+    "9-component Entry engine with why-now breakdown (Context, Accumulation, Compression, Trigger, Orderflow, Divergence, Move Worth, Invalidation, Reliability)",
+    "Hold coefficient from 6 live components (Expansion Health, Orderflow Persistence, Structure Integrity, Pullback Quality, Volume Continuation, Recovery)",
+    "Exit coefficient from 7 cluster-based components (Bearish Divergence, Flow Weakening, Failure to Continue, Trigger Failure, Structure Damage, Blow-Off, Reliability Risk)",
+    "Stable Top 5 canonical ranking with freeze-last-good discipline",
+    "Pipeline diagnostics with state transition history and real execution counters"
+  ],
+  "category": "productivity",
+  "tags": [
+    "trading",
+    "binance",
+    "futures",
+    "decision-engine",
+    "technical-analysis",
+    "frontend-only"
+  ],
+  "last_updated": "2026-04-09T15:45:04.337Z"
+}
